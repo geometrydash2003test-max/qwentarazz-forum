@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function founderUid() {
+      return "63do5DkSbSVP5DZhpOozYmaFPiE3";
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isFounder() {
+      return signedIn() && request.auth.uid == founderUid();
+    }
+
+    function myDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function notBanned() {
+      return isFounder() || !(myDoc().banned == true);
+    }
+
+    function isStaff() {
+      return isFounder() || (
+        signedIn() &&
+        notBanned() &&
+        myDoc().roles.hasAny(["founder", "admin", "leader", "deputy"])
+      );
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && (
+          isFounder() ||
+          (
+            request.resource.data.banned == false &&
+            request.resource.data.roles.hasOnly(["newbie", "user"])
+          )
+        );
+
+      allow update: if isFounder() || (
+        signedIn()
+        && request.auth.uid == uid
+        && notBanned()
+        && request.resource.data.roles == resource.data.roles
+        && request.resource.data.banned == resource.data.banned
+      );
+
+      allow delete: if false;
+    }
+
+    match /topics/{topicId} {
+      allow read: if signedIn() && notBanned();
+      allow create, delete: if isStaff();
+      allow update: if isStaff() || (
+        signedIn()
+        && notBanned()
+        && resource.data.status in ["open", "imp"]
+        && request.resource.data.title == resource.data.title
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.body == resource.data.body
+      );
+    }
+  }
+}

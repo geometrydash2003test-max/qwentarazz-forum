@@ -1,0 +1,49 @@
+:root {
+  --bg: #171519;
+  --bg-glow: #2f1640;
+  --card: #221f26;
+  --card-hover: #2b2730;
+  --input-bg: #161418;
+  --border: #352f3d;
+  --border-strong: #544666;
+  --text: #f3eff7;
+  --muted: #a39aab;
+  --accent: #c738ff;
+  --accent-2: #9b26f0;
+  --accent-soft: rgba(199, 56, 255, 0.18);
+  --accent-border: rgba(199, 56, 255, 0.45);
+  --nav-start: #8e24aa;
+  --nav-end: #c738ff;
+  --ok-bg: rgba(46, 204, 113, 0.18);
+  --ok-text: #6ef2a5;
+  --closed-bg: rgba(255, 77, 109, 0.16);
+  --closed-text: #ff8fa3;
+  --info-bg: rgba(56, 189, 248, 0.18);
+  --info-text: #7dd3fc;
+  --imp-bg: rgba(245, 158, 11, 0.18);
+  --imp-text: #fcd34d;
+  --danger: #c92a4a;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-nav: 0 -6px 24px rgba(0, 0, 0, 0.48);
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 44%) fixed;
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.45;
+}
